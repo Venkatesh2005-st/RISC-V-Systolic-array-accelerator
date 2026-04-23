@@ -14,12 +14,15 @@
 `include "ALU.v"
 `include "Data_Memory.v"
 `include "Hazard_unit.v"
+`include "pe.v"
+`include "Controller.v"
+`include "Systolic_MMIO.v"
 
-
-module Pipeline_top(clk, rst);
+module Pipeline_top(clk, rst, tx);
 
     // Declaration of I/O
     input clk, rst;
+    output tx;
 
     // Declaration of Interim Wires
     wire PCSrcE, RegWriteW, RegWriteE, ALUSrcE, MemWriteE, ResultSrcE, BranchE, RegWriteM, MemWriteM, ResultSrcM, ResultSrcW;
@@ -115,7 +118,8 @@ module Pipeline_top(clk, rst);
                         .RD_W(RDW), 
                         .PCPlus4W(PCPlus4W), 
                         .ALU_ResultW(ALU_ResultW), 
-                        .ReadDataW(ReadDataW)
+                        .ReadDataW(ReadDataW),
+                        .tx(tx)
                     );
 
     // Write Back Stage

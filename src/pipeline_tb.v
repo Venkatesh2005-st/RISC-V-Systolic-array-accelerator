@@ -11,7 +11,7 @@ module tb();
         rst <= 1'b0;
         #200;
         rst <= 1'b1;
-        #1000;
+        #10000;
         $finish;    
     end
 
@@ -20,5 +20,11 @@ module tb();
         $dumpvars(0);
     end
 
-    Pipeline_top dut (.clk(clk), .rst(rst));
+    wire tx;
+    Pipeline_top dut (.clk(clk), .rst(rst), .tx(tx));
+
+    initial begin
+        $monitor("Time=%0t | PC=%h | Instr=%h | WE_M=%b | ALU_ResultM=%h | WD_M=%h | ReadDataW=%h | ResultW=%h",
+                 $time, dut.PCD, dut.InstrD, dut.MemWriteM, dut.ALU_ResultM, dut.WriteDataM, dut.ReadDataW, dut.ResultW);
+    end
 endmodule

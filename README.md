@@ -112,5 +112,19 @@ Eg: PS C:\Users\user\Desktop\Github projects\RISC_V_Single_Cycle_Core\Load Word 
 
 
 
-    
- 
+
+# EE397 Systolic Array Integration
+
+As part of the EE397 project, a 3x3 Systolic Array multiplier has been successfully integrated into this RISC-V pipelined core!
+
+### Architecture
+The integration uses a **Memory-Mapped I/O (MMIO)** approach to avoid modifying the core RISC-V instruction set. The array is mapped starting at address `1024` (`0x400`):
+- `1024`: global_en
+- `1025`: a_rows_flat (24 bits)
+- `1026`: b_cols_flat (24 bits)
+- `1027` to `1035`: The individual 16-bit partial sum logic outputs from the 9 Processing Elements.
+
+### Polarity and Testing
+The original systolic array utilized an active-high reset, which was adapted via an inverter inside `Systolic_MMIO.v` to match the RISC-V pipeline's active-low reset. 
+
+The test sequence has been fully assembled in `src/memfile.hex`. It pre-loads matrix components (stored statically in data memory) and systematically pumps them into the array, pulses the MMIO enable pins, executes NOP waits, and perfectly fetches the accumulated mathematical result vectors.

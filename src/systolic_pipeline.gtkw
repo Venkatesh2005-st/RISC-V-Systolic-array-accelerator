@@ -1,0 +1,74 @@
+[*]
+[*] GTKWave Analyzer v3.3.100 (w)1999-2019 BSI
+[*]
+[timestart] 0
+[size] 1536 841
+[pos] -1 -1
+[treeopen] tb.
+[treeopen] tb.dut.
+[treeopen] tb.dut.mmio.
+[treeopen] tb.dut.mmio.systolic_mac.
+[sst_width] 250
+[signals_width] 350
+[sst_expanded] 1
+[sst_vpaned_height] 500
+@800200
+-Global Inputs
+@28
+tb.clk
+tb.rst
+@1000200
+-Global Inputs
+@800200
+-Pipeline Signals
+@28
+tb.dut.PCSrcE
+@22
+tb.dut.PCD[31:0]
+tb.dut.InstrD[31:0]
+@28
+tb.dut.RegWriteM
+tb.dut.MemWriteM
+@22
+tb.dut.ALU_ResultM[31:0]
+tb.dut.WriteDataM[31:0]
+tb.dut.ReadDataW[31:0]
+tb.dut.ResultW[31:0]
+@1000200
+-Pipeline Signals
+@800200
+-Systolic Array Global
+@28
+tb.dut.mmio.global_en
+@22
+tb.dut.mmio.a_rows_flat[23:0]
+tb.dut.mmio.b_cols_flat[23:0]
+tb.dut.mmio.psums_flat[143:0]
+@1000200
+-Systolic Array Global
+@800200
+-Individual PE Sums (Row 0)
+@22
+tb.dut.mmio.systolic_mac.PE_ROWS[0].PE_COLS[0].pe_inst.psum[15:0]
+tb.dut.mmio.systolic_mac.PE_ROWS[0].PE_COLS[1].pe_inst.psum[15:0]
+tb.dut.mmio.systolic_mac.PE_ROWS[0].PE_COLS[2].pe_inst.psum[15:0]
+@1000200
+-Individual PE Sums (Row 0)
+@800200
+-Individual PE Sums (Row 1)
+@22
+tb.dut.mmio.systolic_mac.PE_ROWS[1].PE_COLS[0].pe_inst.psum[15:0]
+tb.dut.mmio.systolic_mac.PE_ROWS[1].PE_COLS[1].pe_inst.psum[15:0]
+tb.dut.mmio.systolic_mac.PE_ROWS[1].PE_COLS[2].pe_inst.psum[15:0]
+@1000200
+-Individual PE Sums (Row 1)
+@800200
+-Individual PE Sums (Row 2)
+@22
+tb.dut.mmio.systolic_mac.PE_ROWS[2].PE_COLS[0].pe_inst.psum[15:0]
+tb.dut.mmio.systolic_mac.PE_ROWS[2].PE_COLS[1].pe_inst.psum[15:0]
+tb.dut.mmio.systolic_mac.PE_ROWS[2].PE_COLS[2].pe_inst.psum[15:0]
+@1000200
+-Individual PE Sums (Row 2)
+[pattern_trace] 1
+[pattern_trace] 0
